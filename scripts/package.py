@@ -28,10 +28,11 @@ def main():
     if dest.exists():shutil.rmtree(dest)
     dest.mkdir()
     if platform.system()=='Darwin':
-        app=dest/'Zvim.app';contents=app/'Contents';exe_dir=contents/'MacOS';resources=contents/'Resources'
+        app=dest/'zvim.app';contents=app/'Contents';exe_dir=contents/'MacOS';resources=contents/'Resources'
         exe_dir.mkdir(parents=True);resources.mkdir();shutil.copy2(binary,exe_dir/'zvim')
-        module('macos_icon',ROOT/'scripts/macos-icon.py').build(resources/'Zvim.icns')
-        plist={'CFBundleName':'Zvim','CFBundleDisplayName':'Zvim','CFBundleIdentifier':'dev.zvim.Zvim','CFBundleVersion':version.split('-')[0].split('+')[0],'CFBundleShortVersionString':version.split('-')[0].split('+')[0],'CFBundleExecutable':'zvim','CFBundlePackageType':'APPL','CFBundleIconFile':'Zvim.icns','NSHighResolutionCapable':True,'LSMinimumSystemVersion':'13.0','CFBundleDocumentTypes':[{'CFBundleTypeName':'Text document','CFBundleTypeRole':'Editor','LSHandlerRank':'Alternate','LSItemContentTypes':['public.text','public.source-code']} ]}
+        module('macos_icon',ROOT/'scripts/macos-icon.py').build(resources/'zvim.icns')
+        # Preserve the bundle identifier across the display-name and app-path change.
+        plist={'CFBundleName':'zvim','CFBundleDisplayName':'zvim','CFBundleIdentifier':'dev.zvim.Zvim','CFBundleVersion':version.split('-')[0].split('+')[0],'CFBundleShortVersionString':version.split('-')[0].split('+')[0],'CFBundleExecutable':'zvim','CFBundlePackageType':'APPL','CFBundleIconFile':'zvim.icns','NSHighResolutionCapable':True,'LSMinimumSystemVersion':'13.0','CFBundleDocumentTypes':[{'CFBundleTypeName':'Text document','CFBundleTypeRole':'Editor','LSHandlerRank':'Alternate','LSItemContentTypes':['public.text','public.source-code']} ]}
         with (contents/'Info.plist').open('wb') as f:plistlib.dump(plist,f)
         shutil.copytree(runtime,resources/'neovim');licenses.collect(resources/'licenses');shutil.copy2(ROOT/'LICENSE',resources/'LICENSE');shutil.copy2(ROOT/'scripts/install-cli.py',resources/'install-cli.py')
         shutil.copytree(ghostty/'ghostty', resources/'ghostty')

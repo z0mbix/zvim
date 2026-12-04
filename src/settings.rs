@@ -22,6 +22,7 @@ impl Default for Settings {
 }
 
 pub fn data_dir() -> PathBuf {
+    // Keep the original identifier so existing preferences and instance state survive upgrades.
     directories::ProjectDirs::from("dev", "zvim", "Zvim")
         .map(|d| d.config_dir().to_owned())
         .unwrap_or_else(std::env::temp_dir)

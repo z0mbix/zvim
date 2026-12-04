@@ -43,14 +43,14 @@ cask "zvim" do
   sha256 "{digest}"
 
   url "https://github.com/z0mbix/zvim/releases/download/v#{{version}}/zvim-v#{{version}}-macos-arm64.zip"
-  name "Zvim"
+  name "zvim"
   desc "Native Neovim frontend with an integrated Ghostty terminal"
   homepage "https://github.com/z0mbix/zvim"
 
   depends_on arch: :arm64
   depends_on macos: :ventura
 
-  app "Zvim.app"
+  app "zvim.app"
 end
 '''
 

@@ -57,7 +57,7 @@ impl Message {
 
     fn launch(&self) -> Result<Launch> {
         if self.version != 1 {
-            bail!("Incompatible running Zvim; quit it and reopen Zvim");
+            bail!("Incompatible running zvim; quit it and reopen zvim");
         }
         let cwd = PathBuf::from(std::ffi::OsString::from_vec(self.cwd.clone()));
         if !cwd.is_absolute() || self.cwd.contains(&0) {
@@ -156,12 +156,12 @@ pub fn forward(mut stream: UnixStream, message: &Message) -> Result<()> {
     match read_message::<Reply>(&mut stream)? {
         Reply::Opened => {}
         Reply::Error(error) => bail!("{error}"),
-        Reply::Closed => bail!("Zvim closed before accepting the window"),
+        Reply::Closed => bail!("zvim closed before accepting the window"),
     }
     if message.wait {
         stream.set_read_timeout(None)?;
         match read_message::<Reply>(&mut stream)
-            .context("Running Zvim disconnected before the requested window closed")?
+            .context("Running zvim disconnected before the requested window closed")?
         {
             Reply::Closed => {}
             _ => bail!("Unexpected window completion response"),
@@ -210,7 +210,7 @@ fn same_user(stream: &UnixStream) -> Result<()> {
     };
     // SAFETY: geteuid has no preconditions.
     if uid != unsafe { libc::geteuid() } {
-        bail!("Zvim launch peer belongs to another user");
+        bail!("zvim launch peer belongs to another user");
     }
     Ok(())
 }
@@ -249,7 +249,7 @@ impl Server {
             || metadata.uid() != unsafe { libc::geteuid() }
             || metadata.mode() & 0o077 != 0
         {
-            bail!("Unsafe Zvim instance lock permissions");
+            bail!("Unsafe zvim instance lock permissions");
         }
         let deadline = Instant::now() + TIMEOUT;
         loop {
@@ -260,7 +260,7 @@ impl Server {
                         return Ok(Role::Secondary(stream));
                     }
                     if Instant::now() >= deadline {
-                        bail!("Running Zvim is not responding; quit it and retry");
+                        bail!("Running zvim is not responding; quit it and retry");
                     }
                     std::thread::sleep(Duration::from_millis(25));
                 }
@@ -306,7 +306,7 @@ impl Server {
                                 {
                                     let mut clients = pending.0.lock().unwrap();
                                     if stopping.load(Ordering::Acquire) {
-                                        bail!("Zvim is closing; retry the launch");
+                                        bail!("zvim is closing; retry the launch");
                                     }
                                     clients.insert(id, response.clone());
                                 }

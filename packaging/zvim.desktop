@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Zvim
+Name=zvim
 GenericName=Text Editor
 Comment=A focused Neovim frontend
 Exec=zvim %F

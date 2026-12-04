@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def build(destination):
     source = ROOT / 'assets/icons/neovim-app.png'
     with tempfile.TemporaryDirectory(prefix='zvim-icon-') as temporary:
-        iconset = pathlib.Path(temporary) / 'Zvim.iconset'
+        iconset = pathlib.Path(temporary) / 'zvim.iconset'
         iconset.mkdir()
         for size in (16, 32, 128, 256, 512):
             for scale in (1, 2):

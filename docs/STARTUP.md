@@ -6,7 +6,7 @@
 
 With `.ignore` bypassed only in the test environment, native keyboard input exposed a GUI-thread bottleneck. Neovim accepted input quickly, but each frame blocked the GUI thread for roughly 180 ms. Sampling the process showed GPUI `BoundsTree::insert` / `find_max_ordering` beneath `paint_line` consuming the paint time.
 
-Zvim was calling `ShapedLine::paint` separately for every cell. That method creates a paint layer; inserting thousands of cell-sized layers in grid order caused expensive bounds-ordering work. The renderer now groups non-overlapping cell backgrounds and glyphs into separate grid-wide layers and uses GPUI's glyph painting APIs for cached shaped cells. Cursor and composition overlays remain ordered above the grid. Undecorated spaces need no glyph paint.
+zvim was calling `ShapedLine::paint` separately for every cell. That method creates a paint layer; inserting thousands of cell-sized layers in grid order caused expensive bounds-ordering work. The renderer now groups non-overlapping cell backgrounds and glyphs into separate grid-wide layers and uses GPUI's glyph painting APIs for cached shaped cells. Cursor and composition overlays remain ordered above the grid. Undecorated spaces need no glyph paint.
 
 | CPU stage | Before median | After median |
 | --- | ---: | ---: |
@@ -31,13 +31,13 @@ To include generated files without editing the project's ignore files, create a 
 
 ## Earlier startup-only investigation
 
-Investigated the user's normal NvChad configuration when opening Zvim in this project with no file arguments. Its `VimEnter` callback opens Telescope `find_files` because this directory has no `.git` directory.
+Investigated the user's normal NvChad configuration when opening zvim in this project with no file arguments. Its `VimEnter` callback opens Telescope `find_files` because this directory has no `.git` directory.
 
 ## Findings and changes
 
 1. Telescope's `rg --files` returned **21,182 files**, including generated build/package/runtime files. Ripgrep was not applying `.gitignore` outside a Git repository. A project-local `.ignore` now excludes those directories independently of Git metadata. At measurement time the result count fell to **29**; source additions will naturally change that count. No global ripgrep or Neovim configuration was modified.
 2. The GUI enumerated every installed font when resolving `guifont`, including an initial empty value. Profiling measured **135–152 ms** in font resolution. It now resolves only explicitly requested families, checks whether resolution fell back, and preserves the configured candidate order. Measured resolution time fell to **6–10 ms**, including the final installed CLI checks. A missing first font followed by JetBrainsMono Nerd Font still produced the same 221-column grid at size 13.
-3. Zvim attaches an initial 100×35 grid, then resizes after receiving the configured font. Telescope relayouts once. This remains, as does native window/GPU startup overhead. These changes do not establish parity with terminal startup.
+3. zvim attaches an initial 100×35 grid, then resizes after receiving the configured font. Telescope relayouts once. This remains, as does native window/GPU startup overhead. These changes do not establish parity with terminal startup.
 
 ## Measurements
 
@@ -69,4 +69,4 @@ nvim --startuptime .cache/terminal-startup.log
 zvim --startuptime .cache/gui-startup.log .
 ```
 
-Close each test editor normally. Neovim's `--startuptime` records configuration and its first screen update; it does not include the frontend's window/GPU setup or necessarily Telescope's completed asynchronous search. Zvim's `startup.log` records `first_grid_paint_ms` relative to editor-view construction and `font_resolution_ms` accumulated before that frame. It is also not an end-to-end launch timer.
+Close each test editor normally. Neovim's `--startuptime` records configuration and its first screen update; it does not include the frontend's window/GPU setup or necessarily Telescope's completed asynchronous search. zvim's `startup.log` records `first_grid_paint_ms` relative to editor-view construction and `font_resolution_ms` accumulated before that frame. It is also not an end-to-end launch timer.

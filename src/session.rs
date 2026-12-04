@@ -141,7 +141,7 @@ pub fn bundled_neovim() -> Result<PathBuf> {
             .join(bin),
     ];
     candidates.into_iter().find(|p| p.is_file()).context(
-        "Bundled Neovim is missing. Run python3 scripts/bundle-neovim.py, or reinstall Zvim.",
+        "Bundled Neovim is missing. Run python3 scripts/bundle-neovim.py, or reinstall zvim.",
     )
 }
 
@@ -560,7 +560,7 @@ pub fn initialize(rpc: &Rpc, width: u64, height: u64) -> Result<()> {
     rpc.request(
         "nvim_set_client_info",
         vec![
-            "Zvim".into(),
+            "zvim".into(),
             Value::Map(vec![("major".into(), 0.into()), ("minor".into(), 1.into())]),
             "ui".into(),
             Value::Map(vec![]),
@@ -591,7 +591,7 @@ pub fn initialize(rpc: &Rpc, width: u64, height: u64) -> Result<()> {
         ],
     )?;
     rpc.request("nvim_exec_lua", vec![
-        "local channel = ...; vim.g.zvim_channel = channel; vim.api.nvim_create_user_command('ZvimTerminal', function() _G.__zvim_project_refresh(); vim.rpcnotify(channel, 'zvim_terminal', vim.fn.getcwd()) end, {desc='Toggle Zvim native terminal'})".into(),
+        "local channel = ...; vim.g.zvim_channel = channel; vim.api.nvim_create_user_command('ZvimTerminal', function() _G.__zvim_project_refresh(); vim.rpcnotify(channel, 'zvim_terminal', vim.fn.getcwd()) end, {desc='Toggle zvim native terminal'})".into(),
         Value::Array(vec![channel.into()]),
     ])?;
     rpc.request(

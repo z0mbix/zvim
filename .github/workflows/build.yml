@@ -141,7 +141,7 @@ jobs:
           extra=()
           if [[ "${RELEASE_TAG%%+*}" == *-* ]]; then extra+=(--prerelease); fi
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Zvim $RELEASE_TAG" --notes-file docs/RELEASE_NOTES.md
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "zvim $RELEASE_TAG" --notes-file docs/RELEASE_NOTES.md
           fi
           gh release upload "$RELEASE_TAG" release/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false "${extra[@]}"

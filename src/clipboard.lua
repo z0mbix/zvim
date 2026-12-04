@@ -1,6 +1,6 @@
 local channel = ...
 vim.g.clipboard = {
-  name = 'Zvim',
+  name = 'zvim',
   copy = {
     ['+'] = function(lines, regtype) vim.rpcnotify(channel, 'zvim_clipboard_copy', lines, regtype) end,
     ['*'] = function(lines, regtype) vim.rpcnotify(channel, 'zvim_clipboard_copy', lines, regtype) end,

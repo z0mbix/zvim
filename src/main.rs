@@ -47,7 +47,7 @@ fn run() -> anyhow::Result<()> {
             if help {
                 print!("{}", zvim::cli::HELP);
             } else {
-                println!("Zvim {}", env!("CARGO_PKG_VERSION"));
+                println!("zvim {}", env!("CARGO_PKG_VERSION"));
             }
             let _ = std::io::stdout().flush();
             let status = zvim::session::bundled_neovim().and_then(|exe| {
@@ -81,10 +81,10 @@ fn run() -> anyhow::Result<()> {
             if let Some(status) = child.try_wait()?
                 && !status.success()
             {
-                anyhow::bail!("Cannot start Zvim; see launcher.log ({status})");
+                anyhow::bail!("Cannot start zvim; see launcher.log ({status})");
             }
             if std::time::Instant::now() >= deadline {
-                anyhow::bail!("Timed out starting Zvim; see launcher.log");
+                anyhow::bail!("Timed out starting zvim; see launcher.log");
             }
             std::thread::sleep(std::time::Duration::from_millis(25));
         }
@@ -162,13 +162,13 @@ fn run() -> anyhow::Result<()> {
             .detach();
         cx.set_menus(vec![
             Menu {
-                name: "Zvim".into(),
+                name: "zvim".into(),
                 items: vec![
-                    MenuItem::action("About Zvim", ui::About),
+                    MenuItem::action("About zvim", ui::About),
                     MenuItem::Separator,
                     MenuItem::action("Settings…", ui::OpenSettings),
                     MenuItem::action("New Window", ui::NewWindow),
-                    MenuItem::action("Quit Zvim", ui::Quit),
+                    MenuItem::action("Quit zvim", ui::Quit),
                 ],
             },
             Menu {

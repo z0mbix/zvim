@@ -6,11 +6,11 @@ local last_root
 local M = {}
 
 local function root(path)
-  assert(type(path) == 'string' and path ~= '', 'Zvim project root must be a directory')
+  assert(type(path) == 'string' and path ~= '', 'zvim project root must be a directory')
   path = vim.fn.fnamemodify(path, ':p'):gsub('/+$', '')
   if path == '' then path = '/' end
   path = vim.uv.fs_realpath(path) or path
-  assert(vim.fn.isdirectory(path) == 1, 'Zvim project root does not exist: ' .. path)
+  assert(vim.fn.isdirectory(path) == 1, 'zvim project root does not exist: ' .. path)
   return path
 end
 

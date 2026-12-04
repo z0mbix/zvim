@@ -30,8 +30,8 @@ fn terminal_bindings(preferences: &Preferences) -> Vec<KeyBinding> {
             OpenSettings,
             None,
         ),
-        KeyBinding::new("cmd-w", Close, Some("ZvimWindow")),
-        KeyBinding::new("cmd-shift-w", Close, Some("ZvimWindow")),
+        KeyBinding::new("cmd-w", Close, Some("zvimWindow")),
+        KeyBinding::new("cmd-shift-w", Close, Some("zvimWindow")),
         KeyBinding::new("cmd-q", Quit, None),
         KeyBinding::new("cmd-n", NewWindow, None),
         KeyBinding::new("cmd-?", HideTerminal, Some("Terminal")),
@@ -85,7 +85,7 @@ fn terminal_bindings(preferences: &Preferences) -> Vec<KeyBinding> {
             | TerminalShortcut::SplitDown
             | TerminalShortcut::PaneLeft
             | TerminalShortcut::PaneRight => "Terminal",
-            _ => "ZvimWindow",
+            _ => "zvimWindow",
         };
         for key in shortcut_aliases(shortcut.key(p)) {
             bindings.push(match shortcut {
@@ -122,14 +122,14 @@ fn terminal_bindings(preferences: &Preferences) -> Vec<KeyBinding> {
         bindings.push(KeyBinding::new(
             "alt-,",
             FocusTerminal,
-            Some("Zvim && Normal"),
+            Some("zvim && Normal"),
         ));
     }
     if p.terminal_toggle_key == defaults.terminal_toggle_key {
         bindings.push(KeyBinding::new(
             "alt-.",
             ToggleTerminal,
-            Some("Zvim && Normal"),
+            Some("zvim && Normal"),
         ));
     }
     if p.terminal_previous_key == defaults.terminal_previous_key {
@@ -255,7 +255,7 @@ fn validate_shortcuts(p: &Preferences) -> anyhow::Result<()> {
         for reserved in reserved {
             anyhow::ensure!(
                 value != canonical_shortcut(reserved)?,
-                "That shortcut is reserved by Zvim."
+                "That shortcut is reserved by zvim."
             );
         }
         anyhow::ensure!(
@@ -766,7 +766,7 @@ pub fn open(cx: &mut App) {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             window_min_size: Some(size(px(560.), px(580.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Zvim Settings".into()),
+                title: Some("zvim Settings".into()),
                 ..Default::default()
             }),
             ..Default::default()
@@ -787,7 +787,7 @@ mod shortcut_tests {
 
     fn assert_action(map: &Keymap, key: &str, context: &str, expected: &dyn Action) {
         let contexts = [
-            KeyContext::parse("ZvimWindow").unwrap(),
+            KeyContext::parse("zvimWindow").unwrap(),
             KeyContext::parse(context).unwrap(),
         ];
         let (bindings, pending) =
@@ -806,7 +806,7 @@ mod shortcut_tests {
     fn window_shortcuts_work_in_editor_terminal_and_settings() {
         use crate::ui::*;
         let map = Keymap::new(terminal_bindings(&Preferences::default()));
-        for context in ["Zvim", "Terminal", "Settings"] {
+        for context in ["zvim", "Terminal", "Settings"] {
             assert_action(&map, "cmd-`", context, &NextWindow);
             for key in ["cmd-shift-`", "cmd-~", "cmd-shift-~"] {
                 assert_action(&map, key, context, &PreviousWindow);
@@ -825,7 +825,7 @@ mod shortcut_tests {
         let map = Keymap::new(terminal_bindings(&Preferences::default()));
         for key in ["cmd-shift-,", "cmd-<", "cmd-shift-<"] {
             assert_action(&map, key, "Terminal", &FocusTerminal);
-            assert_action(&map, key, "Zvim", &FocusTerminal);
+            assert_action(&map, key, "zvim", &FocusTerminal);
         }
         if cfg!(target_os = "macos") {
             for context in ["Terminal", "Terminal TerminalSearch"] {
@@ -842,9 +842,9 @@ mod shortcut_tests {
         assert_action(&map, "cmd->", "Terminal", &ToggleTerminal);
         assert_action(&map, "cmd-shift-enter", "Terminal", &MaximizeTerminal);
         assert_action(&map, "cmd-n", "Terminal", &NewTerminal);
-        assert_action(&map, "cmd-n", "Zvim", &NewWindow);
+        assert_action(&map, "cmd-n", "zvim", &NewWindow);
         assert_action(&map, "cmd-w", "Terminal", &CloseTerminal);
-        assert_action(&map, "cmd-w", "Zvim", &Close);
+        assert_action(&map, "cmd-w", "zvim", &Close);
         assert_action(&map, "cmd-shift-w", "Terminal", &Close);
         assert_action(&map, "cmd-{", "Terminal", &PreviousTerminal);
         assert_action(&map, "cmd-}", "Terminal", &NextTerminal);
@@ -854,9 +854,9 @@ mod shortcut_tests {
         assert_action(&map, "cmd-[", "Terminal", &TerminalPaneLeft);
         assert_action(&map, "cmd-]", "Terminal", &TerminalPaneRight);
         for key in ["ctrl-h", "ctrl-j", "ctrl-k", "ctrl-l"] {
-            for context in ["Zvim", "Zvim Normal", "Terminal"] {
+            for context in ["zvim", "zvim Normal", "Terminal"] {
                 let contexts = [
-                    KeyContext::parse("ZvimWindow").unwrap(),
+                    KeyContext::parse("zvimWindow").unwrap(),
                     KeyContext::parse(context).unwrap(),
                 ];
                 assert!(
@@ -869,16 +869,16 @@ mod shortcut_tests {
         }
         for (key, context) in [
             ("ctrl-j", "Terminal"),
-            ("ctrl-j", "Zvim"),
-            ("cmd-1", "Zvim"),
-            ("cmd-d", "Zvim"),
-            ("cmd-shift-d", "Zvim"),
-            ("cmd-[", "Zvim"),
-            ("cmd-]", "Zvim"),
+            ("ctrl-j", "zvim"),
+            ("cmd-1", "zvim"),
+            ("cmd-d", "zvim"),
+            ("cmd-shift-d", "zvim"),
+            ("cmd-[", "zvim"),
+            ("cmd-]", "zvim"),
             ("ctrl-`", "Terminal"),
         ] {
             let contexts = [
-                KeyContext::parse("ZvimWindow").unwrap(),
+                KeyContext::parse("zvimWindow").unwrap(),
                 KeyContext::parse(context).unwrap(),
             ];
             assert!(
@@ -896,8 +896,8 @@ mod shortcut_tests {
         assert_action(&map, "cmd-shift-up", "Terminal", &GrowTerminal);
         assert_action(&map, "cmd-shift-down", "Terminal", &ShrinkTerminal);
         let contexts = [
-            KeyContext::parse("ZvimWindow").unwrap(),
-            KeyContext::parse("Zvim").unwrap(),
+            KeyContext::parse("zvimWindow").unwrap(),
+            KeyContext::parse("zvim").unwrap(),
         ];
         for key in ["cmd-shift-up", "cmd-shift-down"] {
             assert!(
@@ -934,7 +934,7 @@ mod shortcut_tests {
         let map = Keymap::new(terminal_bindings(&p));
         assert_action(&map, "alt-f", "Terminal", &FocusTerminal);
         let contexts = [
-            KeyContext::parse("ZvimWindow").unwrap(),
+            KeyContext::parse("zvimWindow").unwrap(),
             KeyContext::parse("Terminal").unwrap(),
         ];
         assert!(

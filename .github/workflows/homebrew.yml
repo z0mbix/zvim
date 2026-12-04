@@ -65,7 +65,7 @@ jobs:
           set -euo pipefail
           git add Casks/zvim.rb
           if git diff --cached --quiet; then
-            echo "The tap already contains Zvim $RELEASE_TAG"
+            echo "The tap already contains zvim $RELEASE_TAG"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -74,7 +74,7 @@ jobs:
           git pull --rebase origin main
           latest=$(gh release view --json tagName --jq .tagName)
           if [[ "$RELEASE_TAG" != "$latest" ]]; then
-            echo "Refusing to publish an older Zvim release; latest stable release is $latest" >&2
+            echo "Refusing to publish an older zvim release; latest stable release is $latest" >&2
             exit 1
           fi
           git push origin HEAD:main

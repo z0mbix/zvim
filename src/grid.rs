@@ -84,7 +84,7 @@ impl Default for Grid {
             cursor: Cursor::default(),
             guifont: String::new(),
             linespace: 0,
-            title: "Zvim".into(),
+            title: "zvim".into(),
             busy: false,
             mouse: false,
             mode: "normal".into(),
@@ -317,7 +317,7 @@ impl Grid {
                         }
                     }
                     "set_title" => {
-                        self.title = a.first().and_then(Value::as_str).unwrap_or("Zvim").into()
+                        self.title = a.first().and_then(Value::as_str).unwrap_or("zvim").into()
                     }
                     "busy_start" => self.busy = true,
                     "busy_stop" => self.busy = false,

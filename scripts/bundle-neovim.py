@@ -4,7 +4,7 @@ import argparse, hashlib, json, pathlib, platform, shutil, subprocess, tarfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def host():
-    if platform.system() not in ('Darwin', 'Linux'): raise SystemExit('Zvim supports macOS and Linux only.')
+    if platform.system() not in ('Darwin', 'Linux'): raise SystemExit('zvim supports macOS and Linux only.')
     os = {'Darwin': 'macos', 'Linux': 'linux'}[platform.system()]
     arch = 'arm64' if platform.machine().lower() in ('arm64', 'aarch64') else 'x86_64'
     return f'{os}-{arch}'
@@ -12,7 +12,7 @@ def host():
 def bundle(target):
     names = {'macos-arm64': 'nvim-macos-arm64.tar.gz', 'macos-x86_64': 'nvim-macos-x86_64.tar.gz',
              'linux-x86_64': 'nvim-linux-x86_64.tar.gz'}
-    if target not in names: raise SystemExit(f'Unsupported Zvim target: {target}')
+    if target not in names: raise SystemExit(f'Unsupported zvim target: {target}')
     name = names[target]
     manifest = json.loads((ROOT / 'packaging/neovim.json').read_text())
     version = manifest['version']

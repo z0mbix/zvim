@@ -1,4 +1,4 @@
-# Zvim native Ghostty bridge
+# zvim native Ghostty bridge
 
 The Rust native wrapper and platform shims originated in `gpui-libghostty`
 revision `bfa3771f0ef2290e54acf9f1fc11e05d42a882ee`, under its MIT licence.
@@ -8,11 +8,11 @@ The `ghostty.h` here matches the patched header that revision uses to build
 and link the native engine (MIT, see `GHOSTTY-LICENSE`).
 Only the small embedding layer is copied here, avoiding a second copy of the
 Ghostty source or changes to Cargo's dependency checkout. Native shim symbols and
-the AppKit view class use a Zvim prefix to avoid collisions with upstream.
+the AppKit view class use a zvim prefix to avoid collisions with upstream.
 
 Changes from upstream:
 
-- Omit the generated GPUI adapter; Zvim has its own GPUI 0.2.2 adapter.
+- Omit the generated GPUI adapter; zvim has its own GPUI 0.2.2 adapter.
 - Compile the platform shim with `cc`; reuse upstream's native engine build.
 - Expose `NativeSurface::set_color_config` and a platform shim function that
   clones the initial configuration, applies a temporary colour overlay and calls

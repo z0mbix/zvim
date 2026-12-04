@@ -1,10 +1,10 @@
 # Native Ghostty trial
 
-Zvim targets macOS and Linux. The terminal uses Ghostty's native Metal renderer on macOS and a Wayland/OpenGL surface on Linux; X11 remains editor-only. This is one optional bottom dock with nested terminal splits and independent shell tabs in each pane. Cmd+Shift+. by default, the Terminal menu and `:ZvimTerminal` toggle it. Hiding keeps the shell running. The initial cwd comes from Neovim's current window, including `:lcd`; an existing shell keeps its own cwd. The pane starts the user's `$SHELL` as a login shell, falling back to `/bin/sh`.
+zvim targets macOS and Linux. The terminal uses Ghostty's native Metal renderer on macOS and a Wayland/OpenGL surface on Linux; X11 remains editor-only. This is one optional bottom dock with nested terminal splits and independent shell tabs in each pane. Cmd+Shift+. by default, the Terminal menu and `:ZvimTerminal` toggle it. Hiding keeps the shell running. The initial cwd comes from Neovim's current window, including `:lcd`; an existing shell keeps its own cwd. The pane starts the user's `$SHELL` as a login shell, falling back to `/bin/sh`.
 
 ## Build and packaging
 
-The pinned native renderer requires macOS 13 or newer. Zvim builds it with Zig 0.17.1.
+The pinned native renderer requires macOS 13 or newer. zvim builds it with Zig 0.17.1.
 Run `mise trust .config/mise.toml` and `mise install` to install the pinned Zig
 and Rust toolchains, including rustfmt and Clippy. `just` build recipes select
 these tools automatically. For direct builds, use `mise exec -- cargo build --locked`,
@@ -15,7 +15,7 @@ native compilation downloads the checksum-pinned Ghostty source and Zig packages
 follow gpui-libghostty's `GHOSTTY_*_CACHE_DIR` settings; preserve the same settings
 when packaging. No installed Ghostty application is needed.
 
-`gpui-libghostty` 0.4.1-rc.1 builds the patched Ghostty 1.4.0 native engine. Zvim uses its own GPUI 0.2.2 adapter and `crates/zvim-ghostty` bridge for live colour updates. The bridge calls Ghostty's embedded `ghostty_app_*` and `ghostty_surface_*` APIs for native rendering and shell lifecycle. The separately released [libghostty-vt 1.0](https://github.com/ghostty-org/ghostty/releases/tag/vt-1.0.0) stabilises the C API for terminal emulation. Moving to it would require Zvim to provide the renderer and shell integration currently supplied by the native surface.
+`gpui-libghostty` 0.4.1-rc.1 builds the patched Ghostty 1.4.0 native engine. zvim uses its own GPUI 0.2.2 adapter and `crates/zvim-ghostty` bridge for live colour updates. The bridge calls Ghostty's embedded `ghostty_app_*` and `ghostty_surface_*` APIs for native rendering and shell lifecycle. The separately released [libghostty-vt 1.0](https://github.com/ghostty-org/ghostty/releases/tag/vt-1.0.0) stabilises the C API for terminal emulation. Moving to it would require zvim to provide the renderer and shell integration currently supplied by the native surface.
 
 On Ubuntu 24.04, `scripts/linux-dependencies.sh` installs the development libraries, including libc++ 22 from LLVM's APT repository. This script changes system package sources and is intended for CI or explicit developer setup. Linux requires a Wayland session and OpenGL 4.3. Current release archives remain macOS-only; Linux CI produces an experimental archive.
 
@@ -26,14 +26,14 @@ On Ubuntu 24.04, `scripts/linux-dependencies.sh` installs the development librar
 - Foreground, background, cursor, selection and the 16 ANSI colours follow Neovim where defined. Missing ANSI and selection entries use the terminal's original Ghostty configuration. Neovim schemes that leave stale terminal globals themselves retain those values; Base46 uses its active `base_16` palette because its reload does not always refresh those globals.
 - Standard `ColorScheme`, `background` changes, NvChad's `NvThemeReload` and redraw highlight changes trigger a debounced palette read. Identical palettes are ignored. There is no periodic polling and no modification of user configuration files. Direct changes to terminal globals alone need `:doautocmd ColorScheme` to publish them.
 - User Ghostty fonts, shell settings and keybindings load at shell creation. Changing those files requires closing and recreating the terminal. Switching back to Use Ghostty theme restores that terminal's original configuration. Bundled resources take precedence over an inherited `GHOSTTY_RESOURCES_DIR`.
-- Multiple terminal panes with independent shell tabs, in a dock initially at 40% height. Drag the one-pixel divider to resize; its transparent grab area is wider than the line. Both panes retain at least 80 logical pixels where window size permits. The split proportion survives hide/show and maximise/restore; enabling Remember terminal layouts also saves it across app restarts. A compact tab strip provides selection, new-tab and close buttons. Inactive native surfaces are hidden while their event loops and shells remain alive. Cmd+D splits the focused pane to the right; Cmd+Shift+D splits it below. Each split has its own tabs. Scrollback search and optional project layout persistence are described below. Ghostty application actions such as new windows, tabs and settings are not wired to Zvim.
+- Multiple terminal panes with independent shell tabs, in a dock initially at 40% height. Drag the one-pixel divider to resize; its transparent grab area is wider than the line. Both panes retain at least 80 logical pixels where window size permits. The split proportion survives hide/show and maximise/restore; enabling Remember terminal layouts also saves it across app restarts. A compact tab strip provides selection, new-tab and close buttons. Inactive native surfaces are hidden while their event loops and shells remain alive. Cmd+D splits the focused pane to the right; Cmd+Shift+D splits it below. Each split has its own tabs. Scrollback search and optional project layout persistence are described below. Ghostty application actions such as new windows, tabs and settings are not wired to zvim.
 - The adapter handles key presses/releases, repeats, modifier keys, mouse input, selection, scrolling and clipboard. It does not implement a terminal IME composition interface; dead keys and CJK composition need further work. GPUI's abstract keys also lose some physical-key/keypad distinctions.
 - macOS Option-generated characters, such as `#` from Option+3 on the British layout, consume the Option modifier when sent to Ghostty. This preserves text input when the shell or terminal application enables the Kitty keyboard protocol.
 - Ghostty's protected clipboard requests are denied when the embedder cannot obtain approval. Ordinary copy/paste follows Ghostty configuration; unsafe/multiline pastes can be refused. No clipboard approval UI is provided yet.
-- Native surfaces paint above GPUI content. Zvim snapshots and hides every visible terminal surface before close prompts; future overlapping in-window UI needs explicit native-surface handling.
+- Native surfaces paint above GPUI content. zvim snapshots and hides every visible terminal surface before close prompts; future overlapping in-window UI needs explicit native-surface handling.
 - Window close and application Quit check every tab, including hidden tabs, with Ghostty before asking Neovim to close. Idle prompts with working shell integration close quietly; running commands or unknown shell state prompt first. Ghostty's `confirm-close-surface` preference is respected. Cancel keeps Neovim and the terminal alive, preserving focus and pane visibility. Approving the terminal warning still allows cancellation of Neovim's unsaved-buffer prompt; the terminal is only destroyed once Neovim actually exits.
 - The close dialog composites a snapshot of the terminal while hiding its native surface, keeping terminal content visible behind the modal. If snapshot capture fails, the pane remains blank only while the dialog is open.
-- Direct Neovim exit commands (`:q`, `:qa`, etc.) close the editor independently. If the remaining terminal needs confirmation, **Keep Terminal** retains it in a full-window terminal layout with its tab strip. Neovim's exit hooks do not reliably veto these commands, so Zvim does not install an exit interception autocmd or rewrite user commands. Closing the last remaining terminal tab closes that window.
+- Direct Neovim exit commands (`:q`, `:qa`, etc.) close the editor independently. If the remaining terminal needs confirmation, **Keep Terminal** retains it in a full-window terminal layout with its tab strip. Neovim's exit hooks do not reliably veto these commands, so zvim does not install an exit interception autocmd or rewrite user commands. Closing the last remaining terminal tab closes that window.
 - A shell that exits automatically closes its tab. An empty split collapses and its neighbours expand; the final terminal hides the dock and returns to the editor (or closes the window if Neovim has already exited). Background exits preserve focus and do not reopen a hidden dock. Cleanup waits for an open close-confirmation prompt to resolve.
 - No performance or feature-parity claim against standalone Ghostty is established by this trial. Linux, Intel macOS, mixed-DPI displays and comprehensive interactive CLI compatibility need runtime QA.
 
@@ -91,12 +91,12 @@ Restoration starts fresh login shells; running programs, scrollback and editor
 sessions are not persisted. A shell's directory is tracked from Ghostty's working
 directory notifications (normally supplied by shell integration / OSC 7). Without
 those notifications, restoration uses that shell's initial directory. If a saved
-directory has disappeared, the shell starts in its project root and Zvim shows a
+directory has disappeared, the shell starts in its project root and zvim shows a
 notice. Invalid layouts are reported and rejected before spawning any shells.
 
 By default the project root follows Neovim's **global** working directory.
 Window-local `:lcd`, tab-local `:tcd`, and `autochdir` events do not switch projects.
-Directory changes during session loading are coalesced before notifying Zvim.
+Directory changes during session loading are coalesced before notifying zvim.
 For plugins with another definition of a project, call the generic bridge after
 successfully switching the editor session:
 

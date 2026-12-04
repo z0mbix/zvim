@@ -7,10 +7,10 @@
 #import <ghostty.h>
 #include "ghostty_clipboard.h"
 
-@interface ZvimGhosttyView : NSView
+@interface zvimGhosttyView : NSView
 @end
 
-@implementation ZvimGhosttyView
+@implementation zvimGhosttyView
 - (NSView *)hitTest:(NSPoint)point {
     (void)point;
     return nil;
@@ -26,7 +26,7 @@ typedef struct zvim_ghostty_surface {
     ghostty_app_t app;
     ghostty_surface_t surface;
     NSView *parent;
-    ZvimGhosttyView *view;
+    zvimGhosttyView *view;
     void *wakeup_userdata;
     zvim_ghostty_wakeup_cb wakeup;
     zvim_ghostty_approve_clipboard_cb approve_clipboard;
@@ -170,7 +170,7 @@ zvim_ghostty_surface *zvim_ghostty_surface_new(
     state->wakeup = wakeup;
     state->approve_clipboard = approve_clipboard;
     state->parent = (NSView *)parent_view;
-    state->view = [[ZvimGhosttyView alloc] initWithFrame:NSMakeRect(0, 0, 800, 600)];
+    state->view = [[zvimGhosttyView alloc] initWithFrame:NSMakeRect(0, 0, 800, 600)];
     [state->view setHidden:YES];
     [state->parent addSubview:state->view];
 

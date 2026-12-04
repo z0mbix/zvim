@@ -33,7 +33,7 @@ fn main() {
         unsafe { unsafe extern "C" {fn zvim_configure_window_menu();} zvim_configure_window_menu(); }
         let mut handles=vec![];
         for index in 0..3 {
-            let h=cx.open_window(WindowOptions { titlebar:Some(TitlebarOptions {title:Some(format!("Zvim test {index}").into()),..Default::default()}),..Default::default()}, |w,cx| cx.new(|cx| Harness {terminal:terminal::Terminal::spawn(gpui_libghostty::TerminalOptions::new("/bin/sh -c 'printf \"needle first\\n\"; /usr/bin/seq 1 200; printf \"needle last\\n\"; sleep 60'", "/tmp"),w,cx).unwrap()})).unwrap();
+            let h=cx.open_window(WindowOptions { titlebar:Some(TitlebarOptions {title:Some(format!("zvim test {index}").into()),..Default::default()}),..Default::default()}, |w,cx| cx.new(|cx| Harness {terminal:terminal::Terminal::spawn(gpui_libghostty::TerminalOptions::new("/bin/sh -c 'printf \"needle first\\n\"; /usr/bin/seq 1 200; printf \"needle last\\n\"; sleep 60'", "/tmp"),w,cx).unwrap()})).unwrap();
             handles.push(h);
         }
         let h=handles[2];
@@ -44,7 +44,7 @@ fn main() {
             {
                 cx.update(|_| {menu_probe::check();menu_probe::click("Minimise");}).unwrap();
                 cx.background_executor().timer(Duration::from_millis(700)).await;
-                cx.update(|_| {assert_eq!(menu_probe::minimised_count(),1);menu_probe::click("Zvim test 2");}).unwrap();
+                cx.update(|_| {assert_eq!(menu_probe::minimised_count(),1);menu_probe::click("zvim test 2");}).unwrap();
                 cx.background_executor().timer(Duration::from_millis(700)).await;
                 cx.update(|_| {assert_eq!(menu_probe::minimised_count(),0);menu_probe::click("Bring All to Front");}).unwrap();
                 eprintln!("PASS: minimise and restore by selecting window from native menu");

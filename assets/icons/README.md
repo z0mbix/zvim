@@ -10,7 +10,7 @@ swift scripts/render-icon.swift assets/icons/neovim.png assets/icons/neovim-app.
 ```
 
 Packaging uses `scripts/macos-icon.py` with Apple's `sips` and `iconutil` to build
-16–1024 pixel representations into `Zvim.icns` before signing the app bundle.
+16–1024 pixel representations into `zvim.icns` before signing the app bundle.
 No download or third-party graphics tool is needed during packaging.
 
 `src/icons.rs` is the UI catalogue; `Preferences.app_icon` stores a stable string

@@ -1,5 +1,5 @@
 #[cfg(not(any(target_os = "macos", target_os = "linux")))]
-compile_error!("Zvim supports macOS and Linux only.");
+compile_error!("zvim supports macOS and Linux only.");
 
 pub mod cli;
 pub mod grid;

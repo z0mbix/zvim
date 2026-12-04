@@ -26,7 +26,7 @@ class HomebrewCaskTests(unittest.TestCase):
         self.assertIn('version "1.2.3"', cask)
         self.assertIn('depends_on arch: :arm64', cask)
         self.assertIn('depends_on macos: :ventura', cask)
-        self.assertIn('app "Zvim.app"', cask)
+        self.assertIn('app "zvim.app"', cask)
         resolved_cask = cask.replace("#{version}", "1.2.3")
         self.assertIn(f"/v1.2.3/{self.archive.name}", resolved_cask)
 

@@ -2,7 +2,8 @@
 """Install a small launcher on PATH; never copy the app's executable away from its runtime."""
 import argparse, os, pathlib, platform, shlex, sys
 
-MARKER = 'Zvim-managed CLI launcher'
+MARKER = 'zvim-managed CLI launcher'
+LEGACY_MARKER = 'Zvim-managed CLI launcher'
 
 def default_app():
     here=pathlib.Path(__file__).resolve()
@@ -12,17 +13,20 @@ def default_app():
     system={'Darwin':'macos','Linux':'linux'}[platform.system()]
     arch='arm64' if platform.machine().lower() in ('arm64','aarch64') else 'x86_64'
     folder=here.parent.parent/'dist'/f'zvim-{system}-{arch}'
-    return folder/('Zvim.app' if system=='macos' else 'zvim')
+    return folder/('zvim.app' if system=='macos' else 'zvim')
 
 def install(app, directory):
-    if platform.system() not in ('Darwin', 'Linux'): raise SystemExit('Zvim supports macOS and Linux only.')
+    if platform.system() not in ('Darwin', 'Linux'): raise SystemExit('zvim supports macOS and Linux only.')
     app=app.expanduser().resolve()
     binary=app/'Contents/MacOS/zvim' if app.suffix=='.app' else app
-    if not binary.is_file(): raise SystemExit(f'Zvim executable not found: {binary}. Build/package first, or pass --app PATH.')
+    if not binary.is_file(): raise SystemExit(f'zvim executable not found: {binary}. Build/package first, or pass --app PATH.')
     directory=directory.expanduser().resolve();directory.mkdir(parents=True,exist_ok=True)
     dest=directory/'zvim'
     if dest.exists() or dest.is_symlink():
-        if dest.is_symlink() or MARKER not in dest.read_text(errors='replace'):
+        if dest.is_symlink() or not dest.is_file():
+            raise SystemExit(f'Refusing to replace an unrelated existing command: {dest}')
+        content = dest.read_text(errors='replace')
+        if not any(content.startswith(f'#!/bin/sh\n# {marker}\n') for marker in (MARKER, LEGACY_MARKER)):
             raise SystemExit(f'Refusing to replace an unrelated existing command: {dest}')
     content=f'#!/bin/sh\n# {MARKER}\nexec {shlex.quote(str(binary))} --zvim-launch "$@"\n'
     temporary=dest.with_suffix('.tmp');temporary.write_text(content);temporary.chmod(0o755);temporary.replace(dest)
@@ -33,6 +37,6 @@ def install(app, directory):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--app',type=pathlib.Path,default=default_app(),help='Zvim.app or the installed zvim executable')
+    parser.add_argument('--app',type=pathlib.Path,default=default_app(),help='zvim.app or the installed zvim executable')
     parser.add_argument('--bin-dir',type=pathlib.Path,default=pathlib.Path.home()/'.local/bin')
     args=parser.parse_args();install(args.app,args.bin_dir)

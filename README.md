@@ -1,8 +1,8 @@
-# Zvim
+# zvim
 
-A focused native frontend for Neovim, written in Rust with GPUI. Neovim owns editing, splits, plugins, LSP, and configuration. Zvim draws the screen and integrates input, clipboard, windows, and file opening with the desktop.
+A focused native frontend for Neovim, written in Rust with GPUI. Neovim owns editing, splits, plugins, LSP, and configuration. zvim draws the screen and integrates input, clipboard, windows, and file opening with the desktop.
 
-![Zvim showing Neovim with split editors and three native terminal panes](assets/screenshots/zvim.png)
+![zvim showing Neovim with split editors and three native terminal panes](assets/screenshots/zvim.png)
 
 **Platforms: macOS and Linux only.** macOS is exercised locally; Linux remains experimental. The native Ghostty terminal requires Wayland on Linux; the editor can still run on X11. See [validation](docs/VALIDATION.md).
 
@@ -16,7 +16,7 @@ command-line formulae. After the first publishing run, install it with:
 brew install --cask z0mbix/tap/zvim
 ```
 
-The cask requires Apple Silicon and macOS 13 or newer, installs `Zvim.app` into
+The cask requires Apple Silicon and macOS 13 or newer, installs `zvim.app` into
 `/Applications`, and includes Neovim and the Ghostty runtime. To install the
 `zvim` command, use **Settings → Command-line launcher** as described below.
 Update with `brew update` followed by `brew upgrade --cask z0mbix/tap/zvim`.
@@ -47,23 +47,23 @@ mise exec -- cargo run --locked -- --clean
 mise exec -- cargo run --locked -- path/to/file.rs
 ```
 
-The first command downloads the official Neovim 0.12.6 archive and verifies its SHA-256 against `packaging/neovim.json`. Zvim bundles the executable and its full runtime.
+The first command downloads the official Neovim 0.12.6 archive and verifies its SHA-256 against `packaging/neovim.json`. zvim bundles the executable and its full runtime.
 
 ```sh
 mise exec -- cargo build --release --locked
 mise exec -- python3 scripts/package.py
-open dist/zvim-macos-arm64/Zvim.app
+open dist/zvim-macos-arm64/zvim.app
 ```
 
-For local macOS testing, quit Zvim and run `just install-dev`. This builds a fresh
-release package, replaces `/Applications/Zvim.app`, and removes its quarantine
-attribute. Then launch it with `open /Applications/Zvim.app`.
+For local macOS testing, quit zvim and run `just install-dev`. This builds a fresh
+release package, replaces `/Applications/zvim.app`, and removes its quarantine
+attribute. Then launch it with `open /Applications/zvim.app`.
 
 On an Intel Mac the directory is `dist/zvim-macos-x86_64`. The `.app` is signed ad hoc for local use; it is not notarised for public distribution. Signing identities and notarisation credentials are deliberately not part of the repository.
 
 ## Command-line launcher
 
-After moving Zvim to its permanent location, open **Settings → Command-line launcher**:
+After moving zvim to its permanent location, open **Settings → Command-line launcher**:
 
 1. Keep the default `~/.local/bin`, or use **Choose folder…** to select your bin directory.
 2. Click **Install / update zvim**.
@@ -72,7 +72,7 @@ The app installs the launcher directly, with no Python or additional tools requi
 
 Keep that directory on your shell's PATH. For fish, run `fish_add_path ~/.local/bin` once when using the default location. For zsh, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` and open a new terminal. The app does not edit shell configuration.
 
-The Python installer remains available for development or scripted setup (`python3 scripts/install-cli.py --app /Applications/Zvim.app --bin-dir ~/.local/bin`), but is not needed when installing from Settings.
+The Python installer remains available for development or scripted setup (`python3 scripts/install-cli.py --app /Applications/zvim.app --bin-dir ~/.local/bin`), but is not needed when installing from Settings.
 
 ```sh
 zvim .
@@ -87,19 +87,19 @@ zvim --clean .
 zvim --wait .
 ```
 
-Each launch opens a new window in one shared application process, giving Zvim a single Dock icon. The installed launcher returns once the window is accepted; `--wait` stays attached until that specific window closes. Each window owns an independent Neovim process and inherits its caller’s environment. Terminal shells inherit the running application’s environment. If the first file operand is an existing directory, it sets Neovim's working directory **before configuration loads**. All remaining relative paths, including `-u` and `-S` values, resolve relative to that directory. Otherwise the shell's working directory is retained. Neovim configuration supplies project navigation.
+Each launch opens a new window in one shared application process, giving zvim a single Dock icon. The installed launcher returns once the window is accepted; `--wait` stays attached until that specific window closes. Each window owns an independent Neovim process and inherits its caller’s environment. Terminal shells inherit the running application’s environment. If the first file operand is an existing directory, it sets Neovim's working directory **before configuration loads**. All remaining relative paths, including `-u` and `-S` values, resolve relative to that directory. Otherwise the shell's working directory is retained. Neovim configuration supplies project navigation.
 
-GUI-compatible Neovim options are forwarded in their original order, including split/tab counts, readonly/diff modes, `-u`, `-S`, `--cmd`, `-c`, `+command`, and `--listen`. Use `--` before filenames beginning with `-` or `+`. `--help` and `--version` print in the terminal. Headless, Ex/batch, standalone Lua, remote-client, and stdin-input modes conflict with the embedded GUI connection and produce an error; use Neovim directly for those. Detached startup errors are recorded in `launcher.log` in Zvim's configuration directory.
+GUI-compatible Neovim options are forwarded in their original order, including split/tab counts, readonly/diff modes, `-u`, `-S`, `--cmd`, `-c`, `+command`, and `--listen`. Use `--` before filenames beginning with `-` or `+`. `--help` and `--version` print in the terminal. Headless, Ex/batch, standalone Lua, remote-client, and stdin-input modes conflict with the embedded GUI connection and produce an error; use Neovim directly for those. Detached startup errors are recorded in `launcher.log` in zvim's configuration directory.
 
-Choose **Zvim → About Zvim** to see the running app’s version. The same version is printed by `zvim --version`.
+Choose **zvim → About zvim** to see the running app’s version. The same version is printed by `zvim --version`.
 
 ## App settings
 
-Open **Zvim → Settings…** (`⌘,` on macOS; `Ctrl+Shift+,` elsewhere). General preferences and Keybindings have separate tabs. Compact switches are green when enabled and grey when disabled; changes save automatically.
+Open **zvim → Settings…** (`⌘,` on macOS; `Ctrl+Shift+,` elsewhere). General preferences and Keybindings have separate tabs. Compact switches are green when enabled and grey when disabled; changes save automatically.
 
-- **Appearance: System / Light / Dark** styles Zvim controls. System responds to desktop appearance changes; native titlebars continue to follow the OS.
-- **Sync editor appearance**, off by default, also sets Neovim's `background` option. Your colourscheme must support both appearances. NvChad/Base46 palettes are preserved unchanged because changing `background` resets their custom highlights; Zvim does not choose a replacement theme. Disabling sync restores the background from before sync was enabled unless you changed it yourself in Neovim. No configuration files are edited.
-- **Focus follows mouse**, off by default, focuses editor or terminal content when the pointer moves into it. Tab controls, dividers, selection drags and close dialogs do not switch focus. Keyboard focus stays put until the pointer moves again. This affects Zvim panes, not Neovim’s internal splits.
+- **Appearance: System / Light / Dark** styles zvim controls. System responds to desktop appearance changes; native titlebars continue to follow the OS.
+- **Sync editor appearance**, off by default, also sets Neovim's `background` option. Your colourscheme must support both appearances. NvChad/Base46 palettes are preserved unchanged because changing `background` resets their custom highlights; zvim does not choose a replacement theme. Disabling sync restores the background from before sync was enabled unless you changed it yourself in Neovim. No configuration files are edited.
+- **Focus follows mouse**, off by default, focuses editor or terminal content when the pointer moves into it. Tab controls, dividers, selection drags and close dialogs do not switch focus. Keyboard focus stays put until the pointer moves again. This affects zvim panes, not Neovim’s internal splits.
 - **Remember window size and position**, on by default, reuses the last saved editor-window placement. Moves and resizes are saved after a brief pause, as well as on normal close; fullscreen preserves the previous windowed placement. Turning it off opens new windows centred at the default size and stops saving geometry. This does not restore files, sessions, or multiple window layouts.
 - **Remember terminal layouts**, off by default, saves native terminal panes, sizes, tabs, selection and shell directories per project. Switching projects in the same window keeps the previous project's shells running in the background. Reopening a project after quitting starts fresh shells in its saved directories. Neovim's project plugin continues to own editor sessions. See [project terminal workspaces](docs/TERMINAL.md#project-terminal-workspaces) for detection and plugin integration.
 - **Application icon** previews the bundled Neovim mark. The saved `app_icon` ID is `neovim`; this release has one choice. Unknown IDs fall back to it without losing other settings. Additional artwork and platform switching can be added later. The macOS bundle embeds the icon for Finder, the Dock and the app switcher.
@@ -114,13 +114,13 @@ Preferences live in `preferences.json`, separate from `window.json`. On macOS, b
 - Set `vim.opt.guifont = 'Menlo:h16'` (or your installed monospace font) and `vim.opt.linespace` in your configuration. Highlight colours and cursor shapes come from Neovim.
 - On macOS: Command-O opens files, Command-V pastes, Command-W requests close (or closes the focused terminal tab), Command-N opens a window (or a terminal tab when the terminal is focused), and Command-Q requests closing all windows. Control keys, including Ctrl+H/J/K/L for split navigation, retain Neovim/terminal behaviour unless explicitly assigned in Settings. Menus also expose Open, Paste, New Window, and Close.
 - Mouse clicking, selection, dragging, and scrolling require Neovim's `mouse` option, for example `set mouse=a`.
-- The `+` and `*` registers use the system clipboard. Neovim's own register commands provide copy/cut; Zvim does not replace Ctrl-C.
+- The `+` and `*` registers use the system clipboard. Neovim's own register commands provide copy/cut; zvim does not replace Ctrl-C.
 - File → Open, Finder's Open With, and file drops open files in the current session. Opening files never forces away unsaved edits.
 - Close requests use `:confirm qall`. Choose Yes/No/Cancel in Neovim. No automatic discard or forced shutdown on ordinary close.
-- Window bounds, `neovim.log`, and the latest `startup.log` are stored in the platform's Zvim configuration directory. Neovim's configuration is not edited.
+- Window bounds, `neovim.log`, and the latest `startup.log` are stored in the platform's zvim configuration directory. Neovim's configuration is not edited.
 - Desktop launches preserve PATH and append common Unix package-manager locations. Tools in custom shell-only paths still need to be on the desktop environment's PATH or configured in Neovim.
 
-Your existing plugins remain responsible for their own installations, external programs, and network activity. Zvim adds no AI, accounts, collaboration, telemetry, or automatic updates.
+Your existing plugins remain responsible for their own installations, external programs, and network activity. zvim adds no AI, accounts, collaboration, telemetry, or automatic updates.
 
 ## Native terminal (experimental)
 
@@ -149,7 +149,7 @@ From Neovim, `:ZvimTerminal` still toggles visibility. Drag the divider to resiz
 
 Under **Settings → Keybindings**, record replacements for show/hide, focus, zoom, new/close/previous/next tab, split right/down and focus pane left/right. Escape cancels recording; **Reset shortcuts** restores these defaults. Changes save automatically and apply immediately. Old default backtick shortcuts migrate to the new defaults; customised shortcuts are preserved. There is no runtime dependency on Zed or automatic rewriting of its keymap.
 
-The pane uses Ghostty's native Metal renderer on macOS and OpenGL renderer on Linux/Wayland. It loads your Ghostty configuration for fonts and keybindings. Terminal colours follow Neovim live by default, including NvChad/Base46 themes; disable **Follow Neovim terminal colours** under Settings → General to opt out. Zvim's editor font remains controlled by Neovim. Ghostty application actions such as opening tabs/windows and settings are not implemented by this embedder. The terminal provides multiple panes and shell tabs in one resizable bottom dock, with native scrollback search and optional per-project layout restoration. Built-in `:terminal` and existing terminal plugins retain Neovim's behaviour.
+The pane uses Ghostty's native Metal renderer on macOS and OpenGL renderer on Linux/Wayland. It loads your Ghostty configuration for fonts and keybindings. Terminal colours follow Neovim live by default, including NvChad/Base46 themes; disable **Follow Neovim terminal colours** under Settings → General to opt out. zvim's editor font remains controlled by Neovim. Ghostty application actions such as opening tabs/windows and settings are not implemented by this embedder. The terminal provides multiple panes and shell tabs in one resizable bottom dock, with native scrollback search and optional per-project layout restoration. Built-in `:terminal` and existing terminal plugins retain Neovim's behaviour.
 
 Terminal search opens with **Cmd+F** on macOS (**Ctrl+Shift+F** on Linux). Type to search scrollback; **Enter / Shift+Enter** and the arrow buttons move through matches, and **Escape** closes the search bar. **Cmd+G / Cmd+Shift+G** also navigate matches (Linux: **Ctrl+Shift+G / Ctrl+Alt+G**). Each terminal tab keeps its own search.
 
@@ -193,7 +193,7 @@ See [architecture](docs/ARCHITECTURE.md) and [validation](docs/VALIDATION.md). I
 
 ## Licences
 
-Original Zvim code is Apache-2.0. GPUI is used as a pinned library; no Zed editor/application code is imported. Packaging preserves the upstream Neovim licence/runtime and collects available licence files and declared licence expressions for resolved Rust dependencies. Release maintainers must review that inventory when updating dependencies. See [third-party notes](THIRD_PARTY_NOTICES.md).
+Original zvim code is Apache-2.0. GPUI is used as a pinned library; no Zed editor/application code is imported. Packaging preserves the upstream Neovim licence/runtime and collects available licence files and declared licence expressions for resolved Rust dependencies. Release maintainers must review that inventory when updating dependencies. See [third-party notes](THIRD_PARTY_NOTICES.md).
 
 ## Releases
 
@@ -206,7 +206,7 @@ Versions follow SemVer, starting at **0.0.1**. To publish a release:
 
    ```sh
    git push origin main
-   git tag -a v0.0.1 -m 'Zvim v0.0.1'
+   git tag -a v0.0.1 -m 'zvim v0.0.1'
    git push origin v0.0.1
    ```
 
@@ -227,10 +227,10 @@ only the latest published stable release is accepted to prevent downgrades.
 Publishing requires a dedicated write-enabled deploy key on `z0mbix/homebrew-tap`,
 with its private key stored as the `HOMEBREW_TAP_SSH_KEY` Actions secret in
 `z0mbix/zvim`. Use a separate key for each publishing repository. The normal
-`GITHUB_TOKEN` can read Zvim releases but cannot write to another repository.
+`GITHUB_TOKEN` can read zvim releases but cannot write to another repository.
 
 For an optimised development launch, use `just run-release`. See [performance measurements and reproduction](docs/PERFORMANCE.md) for the rendering/cache benchmarks.
 
-Use `just run-clean` to try stock Neovim without your custom configuration or plugins. It builds an optimised Zvim, prepares the bundled runtime, and opens a `--clean` editor with temporary Neovim config, data, cache and state directories. Close that window to finish the recipe and delete its temporary state. Your normal Neovim configuration and history are untouched; files you explicitly edit are still real files. Optional arguments work as usual, for example `just run-clean ~/Projects/example` or `just run-clean "file with spaces.txt"`. Terminal shell configuration is not reset. On macOS, Zvim GUI preferences remain shared with your normal app; on Linux, the temporary XDG config directory also isolates Zvim preferences. Quit any existing Zvim instance first if you also want to test the newly built application binary.
+Use `just run-clean` to try stock Neovim without your custom configuration or plugins. It builds an optimised zvim, prepares the bundled runtime, and opens a `--clean` editor with temporary Neovim config, data, cache and state directories. Close that window to finish the recipe and delete its temporary state. Your normal Neovim configuration and history are untouched; files you explicitly edit are still real files. Optional arguments work as usual, for example `just run-clean ~/Projects/example` or `just run-clean "file with spaces.txt"`. Terminal shell configuration is not reset. On macOS, zvim GUI preferences remain shared with your normal app; on Linux, the temporary XDG config directory also isolates zvim preferences. Quit any existing zvim instance first if you also want to test the newly built application binary.
 
-Zvim uses the same running application for CLI, direct executable, and `just run` launches. Quit the existing app before trying a rebuilt binary or an updated app. Older releases without launch handoff must be closed once when switching to this version. The app currently exits after its last window closes. See [application instance handling](docs/INSTANCES.md).
+zvim uses the same running application for CLI, direct executable, and `just run` launches. Quit the existing app before trying a rebuilt binary or an updated app. Older releases without launch handoff must be closed once when switching to this version. The app currently exits after its last window closes. See [application instance handling](docs/INSTANCES.md).

@@ -56,7 +56,7 @@ impl Render for AboutView {
                 div()
                     .text_2xl()
                     .font_weight(FontWeight::SEMIBOLD)
-                    .child("Zvim"),
+                    .child("zvim"),
             )
             .child(format!("Version {}", env!("CARGO_PKG_VERSION")))
             .child(div().text_center().child(env!("CARGO_PKG_DESCRIPTION")))
@@ -83,14 +83,14 @@ pub fn open(cx: &mut App) {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             is_resizable: false,
             titlebar: Some(TitlebarOptions {
-                title: Some("About Zvim".into()),
+                title: Some("About zvim".into()),
                 ..Default::default()
             }),
             ..Default::default()
         },
         |window, cx| cx.new(|cx| AboutView::new(window, cx)),
     ) {
-        eprintln!("Cannot open About Zvim: {error:#}");
+        eprintln!("Cannot open About zvim: {error:#}");
     }
     cx.activate(true);
 }

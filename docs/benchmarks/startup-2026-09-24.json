@@ -2,7 +2,7 @@
   "date": "2026-09-24",
   "platform": "macOS arm64",
   "notes": [
-    "User NvChad config with startup Telescope.find_files in the Zvim project.",
+    "User NvChad config with startup Telescope.find_files in the zvim project.",
     "Timings ms are relative to a pre-config --cmd probe; launch_ms, when present, is relative to process creation.",
     "Initial terminal baseline uses a synthetic PTY with unanswered terminal queries; not a direct user-terminal latency measurement.",
     "Later PTY runs use NVIM_NOTTYFAST=1 and 221x61 cells to remove query timeouts and approximate GUI size.",

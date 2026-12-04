@@ -56,7 +56,7 @@ pub fn check() {
             let text = CStr::from_ptr(id(title, c"UTF8String").cast())
                 .to_string_lossy()
                 .into_owned();
-            if text.starts_with("Zvim test") {
+            if text.starts_with("zvim test") {
                 checked += usize::from(integer(item, c"state") == 1);
             }
             titles.push(text);
@@ -64,9 +64,9 @@ pub fn check() {
         for expected in [
             "Minimise",
             "Bring All to Front",
-            "Zvim test 0",
-            "Zvim test 1",
-            "Zvim test 2",
+            "zvim test 0",
+            "zvim test 1",
+            "zvim test 2",
         ] {
             assert!(
                 titles.iter().any(|s| s == expected),

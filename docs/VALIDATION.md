@@ -1,6 +1,6 @@
 # Validation status
 
-Zvim targets macOS and Linux only. Linux runtime behaviour still requires validation.
+zvim targets macOS and Linux only. Linux runtime behaviour still requires validation.
 
 ## Project terminal workspaces (2026-10-18, macOS arm64)
 
@@ -102,7 +102,7 @@ sudo apt-get install build-essential clang cmake pkg-config libasound2-dev libfo
 
 ## Settings CLI installer (2026-09-24)
 
-The Settings page now installs the CLI through Rust filesystem APIs, with a saved bin directory, native folder chooser and a default of `~/.local/bin`. No Python or installer subprocess is used. The installer creates an executable launcher pointing to the current app, updates Zvim-managed launchers, and refuses unrelated files, directories and symlinks. App Translocation requires moving and reopening the app before installation.
+The Settings page now installs the CLI through Rust filesystem APIs, with a saved bin directory, native folder chooser and a default of `~/.local/bin`. No Python or installer subprocess is used. The installer creates an executable launcher pointing to the current app, updates zvim-managed launchers, and refuses unrelated files, directories and symlinks. App Translocation requires moving and reopening the app before installation.
 
 All 27 Rust/Neovim tests passed, including execution of an installed launcher from a quoted app path, exact argument/cwd forwarding, reinstalling, and collision protection. Preference tests also verify the custom bin directory round trip and backwards-compatible defaults. Formatting and strict Clippy passed. Native Settings UI interaction and Linux desktop integration were not exercised in this check.
 

@@ -7,7 +7,7 @@ def collect(destination):
     destination.mkdir(parents=True, exist_ok=True)
     host = next(line.split(': ',1)[1] for line in subprocess.check_output(['rustc','-vV'],text=True).splitlines() if line.startswith('host: '))
     metadata = json.loads(subprocess.check_output(['cargo','metadata','--locked','--offline','--filter-platform',host,'--format-version','1'],cwd=ROOT))
-    notices = ['# Zvim third-party dependencies', '', 'This inventory includes build and platform dependencies from Cargo.lock.', '']
+    notices = ['# zvim third-party dependencies', '', 'This inventory includes build and platform dependencies from Cargo.lock.', '']
     for p in sorted(metadata['packages'],key=lambda p:p['name']):
         if p['name'] == 'zvim': continue
         ident = p['name']+'-'+p['version']; folder = pathlib.Path(p['manifest_path']).parent

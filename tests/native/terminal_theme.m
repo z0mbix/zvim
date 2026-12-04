@@ -51,7 +51,7 @@ int main(int argc, char **argv) {
         [NSApp finishLaunching];
         NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(100, 100, 640, 400)
             styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
-        [window setTitle:@"Zvim terminal theme test"];
+        [window setTitle:@"zvim terminal theme test"];
         [window orderFrontRegardless];
         zvim_ghostty_surface *state = zvim_ghostty_surface_new(window.contentView, "/tmp",
             "/bin/sh -c 'echo THEME_SENTINEL; echo PID=$$; exec /bin/cat'", false, argv[1], window, wake, approve);

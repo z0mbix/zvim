@@ -6,7 +6,7 @@
 
 `src/ui.rs` paints backgrounds before glyphs and preserves Neovim cell coordinates. Shaped cell text is cached, including font/highlight attributes; font changes invalidate the cache. GPUI provides font fallback, logical-pixel scaling, and platform rendering. Cursor rendering respects mode shape and percentage. The initial implementation favours cell correctness over cross-cell ligatures or connected-script shaping.
 
-Neovim remains the source of truth for layout and selection within the editor pane. Zvim requests a grid size from the usable window area but renders the most recent complete grid until the resize response arrives. GUI commands never copy buffer contents into a separate editor model.
+Neovim remains the source of truth for layout and selection within the editor pane. zvim requests a grid size from the usable window area but renders the most recent complete grid until the resize response arrives. GUI commands never copy buffer contents into a separate editor model.
 
 Native input method composition is kept locally until committed, with an underlined preedit overlay and cursor bounds for candidate windows. Committed text is escaped for `nvim_input`; clipboard paste uses `nvim_paste`. The IME surrounding-text model currently contains preedit text only, so reconversion of existing buffer text is not implemented.
 

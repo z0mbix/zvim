@@ -17,13 +17,13 @@ Three runs of 40 callbacks each, using bundled Neovim, `-u NONE`, no ShaDa, only
 
 An initial function profile attributed approximately 90% of callback time to `minimap_color_git`; generation accounted for most of the remainder. The shell comparison shows that shell startup is a major contributor, but even sh leaves substantial synchronous work. Turning off Git colours reduced median callback time by approximately 10.5 times in these runs.
 
-Zvim's `layout_grid` sends `nvim_ui_try_resize` whenever the calculated grid dimensions change. Its local `requested` field avoids identical requests, but there is no in-flight resize coalescing. This can amplify a slow plugin during continuous dragging; these measurements establish a plugin bottleneck without involving the GPUI renderer.
+zvim's `layout_grid` sends `nvim_ui_try_resize` whenever the calculated grid dimensions change. Its local `requested` field avoids identical requests, but there is no in-flight resize coalescing. This can amplify a slow plugin during continuous dragging; these measurements establish a plugin bottleneck without involving the GPUI renderer.
 
 ## Options
 
 - Immediate, smallest configuration change: set `g.minimap_git_colors = 0` in variables.lua. The minimap and viewport highlighting remain available. This was tested only in the isolated benchmark; no user settings were changed.
 - Preserve Git colours: cache or asynchronously refresh Git state, and debounce minimap regeneration until resizing settles. This belongs in the plugin or a carefully scoped adapter; avoid a global shell change merely to work around this plugin.
-- Separately, coalescing pending resize requests in Zvim would prevent stale sizes accumulating. It cannot make a blocking 129 ms callback cheap, and needs its own measurements before claiming an improvement.
+- Separately, coalescing pending resize requests in zvim would prevent stale sizes accumulating. It cannot make a blocking 129 ms callback cheap, and needs its own measurements before claiming an improvement.
 
 Reproduce from the repository root:
 

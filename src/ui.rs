@@ -902,8 +902,8 @@ impl Editor {
                     self.sync_terminal_theme(cx);
 
                     let title = self.grid.title.trim();
-                    window.set_window_title(if title.is_empty() || title == "Zvim" {
-                        "Zvim"
+                    window.set_window_title(if title.is_empty() || title == "zvim" {
+                        "zvim"
                     } else {
                         title
                     });
@@ -940,7 +940,7 @@ impl Editor {
                 self.exited = true;
                 self.close_requested = false;
                 self.session = None;
-                window.set_window_title("Zvim — Terminal");
+                window.set_window_title("zvim — Terminal");
                 if !self.terminals.is_empty() && !self.exit_confirmed {
                     self.terminal_visible = true;
                 }
@@ -953,7 +953,7 @@ impl Editor {
                         self.confirm_terminal_close(CloseTarget::Window, window, cx);
                     }
                 } else {
-                    self.error=Some("Neovim exited unexpectedly. See neovim.log in the Zvim configuration directory.".into());
+                    self.error=Some("Neovim exited unexpectedly. See neovim.log in the zvim configuration directory.".into());
                     cx.notify();
                 }
             }
@@ -1821,9 +1821,9 @@ impl Render for Editor {
             .track_focus(&self.focus)
             .key_context(
                 if matches!(self.grid.mode.as_str(), "normal" | "visual" | "select") {
-                    "Zvim Normal"
+                    "zvim Normal"
                 } else {
-                    "Zvim"
+                    "zvim"
                 },
             )
             .on_key_down(cx.listener(Self::key))
@@ -1877,7 +1877,7 @@ impl Render for Editor {
             .relative()
             .flex()
             .flex_col()
-            .key_context("ZvimWindow")
+            .key_context("zvimWindow")
             .on_mouse_up(
                 MouseButton::Left,
                 cx.listener(|view, _: &MouseUpEvent, _, cx| view.save_terminal_layouts(cx)),
@@ -2311,7 +2311,7 @@ fn open_window_inner(launch: Launch, request: Option<zvim::instance::Incoming>, 
             app_id: Some("zvim".into()),
             window_min_size: Some(size(px(400.), px(300.))),
             titlebar: Some(TitlebarOptions {
-                title: Some("Zvim".into()),
+                title: Some("zvim".into()),
                 ..Default::default()
             }),
             ..Default::default()
@@ -2331,9 +2331,9 @@ fn open_window_inner(launch: Launch, request: Option<zvim::instance::Incoming>, 
         }
         Err(error) => {
             if let Some(request) = request {
-                request.reject(format!("Cannot open Zvim window: {error:#}"));
+                request.reject(format!("Cannot open zvim window: {error:#}"));
             } else {
-                eprintln!("Cannot open Zvim window: {error:#}");
+                eprintln!("Cannot open zvim window: {error:#}");
             }
         }
     }

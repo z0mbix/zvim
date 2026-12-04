@@ -86,10 +86,10 @@ pub fn parse(args: impl IntoIterator<Item = OsString>, cwd: &Path) -> Result<Cli
                 || text.starts_with("--api-info")
             {
                 bail!(
-                    "{text} is not available in Zvim's embedded GUI; use nvim for headless, RPC, or remote-client modes"
+                    "{text} is not available in zvim's embedded GUI; use nvim for headless, RPC, or remote-client modes"
                 );
             }
-            // Long options taking a separate value. Never interpret that value as a project directory or a Zvim flag.
+            // Long options taking a separate value. Never interpret that value as a project directory or a zvim flag.
             if ["--cmd", "--listen", "--startuptime"].contains(&text.as_ref()) {
                 let value = args
                     .get(i + 1)
@@ -120,7 +120,7 @@ pub fn parse(args: impl IntoIterator<Item = OsString>, cwd: &Path) -> Result<Cli
                                 next.ok_or_else(|| anyhow::anyhow!("-{ch} requires a value"))?;
                             if ch == 's' && value == "-" {
                                 bail!(
-                                    "-s - cannot use stdin: Zvim reserves it for RPC; use -s with a script file"
+                                    "-s - cannot use stdin: zvim reserves it for RPC; use -s with a script file"
                                 );
                             }
                             forwarded.extend([arg.clone(), value.clone()]);
@@ -128,7 +128,7 @@ pub fn parse(args: impl IntoIterator<Item = OsString>, cwd: &Path) -> Result<Cli
                             i += 2;
                             consumed = true;
                         } else if ch == 's' && rest == "-" {
-                            bail!("-s - cannot use stdin: Zvim reserves it for RPC");
+                            bail!("-s - cannot use stdin: zvim reserves it for RPC");
                         }
                         break;
                     }
@@ -146,7 +146,7 @@ pub fn parse(args: impl IntoIterator<Item = OsString>, cwd: &Path) -> Result<Cli
         }
         let operand = positional || (!text.starts_with('-') && !text.starts_with('+'));
         if arg == "-" && !positional {
-            bail!("Reading file text from stdin is not supported by Zvim yet; open a file instead");
+            bail!("Reading file text from stdin is not supported by zvim yet; open a file instead");
         }
         child_args.push(arg.clone());
         if operand && first_operand {
@@ -183,7 +183,7 @@ pub fn parse(args: impl IntoIterator<Item = OsString>, cwd: &Path) -> Result<Cli
     })
 }
 
-pub const HELP: &str = "Zvim — a native Neovim frontend\nUsage: zvim [options] [directory] [files...]\n\nThe first file operand, if it is an existing directory, becomes the working\ndirectory before Neovim loads your configuration. Remaining relative paths\n(including option values) are resolved there. Otherwise the shell cwd is used.\n\n  zvim .                        Open the current directory\n  zvim ~/Projects/foo           Open a project\n  zvim -O left.rs right.rs       Vertical splits\n  zvim -o2 a.txt b.txt           Horizontal splits\n  zvim -p a.txt b.txt            Tab pages\n  zvim -R file.txt               Read-only\n  zvim -d before.txt after.txt   Diff mode\n  zvim +42 src/main.rs           Start at line 42\n  zvim --wait .                 Keep the launcher attached until that window closes\n\nThe installed launcher opens a window in the running application and returns immediately.\nArguments after -- are filenames. Standard GUI-compatible Neovim arguments are\nforwarded in their original order. Headless, Ex/batch, standalone Lua, RPC,\nremote-client, and stdin-input modes are not supported. Use nvim for those.\n\nBundled Neovim options:\n";
+pub const HELP: &str = "zvim — a native Neovim frontend\nUsage: zvim [options] [directory] [files...]\n\nThe first file operand, if it is an existing directory, becomes the working\ndirectory before Neovim loads your configuration. Remaining relative paths\n(including option values) are resolved there. Otherwise the shell cwd is used.\n\n  zvim .                        Open the current directory\n  zvim ~/Projects/foo           Open a project\n  zvim -O left.rs right.rs       Vertical splits\n  zvim -o2 a.txt b.txt           Horizontal splits\n  zvim -p a.txt b.txt            Tab pages\n  zvim -R file.txt               Read-only\n  zvim -d before.txt after.txt   Diff mode\n  zvim +42 src/main.rs           Start at line 42\n  zvim --wait .                 Keep the launcher attached until that window closes\n\nThe installed launcher opens a window in the running application and returns immediately.\nArguments after -- are filenames. Standard GUI-compatible Neovim arguments are\nforwarded in their original order. Headless, Ex/batch, standalone Lua, RPC,\nremote-client, and stdin-input modes are not supported. Use nvim for those.\n\nBundled Neovim options:\n";
 
 #[cfg(test)]
 mod tests {
