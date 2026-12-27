@@ -15,7 +15,7 @@ def built_source(manifest, target):
             inventory[name] = digest
     encoded = json.dumps(inventory, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
     digest = hashlib.sha256(encoded.encode()).hexdigest()
-    trees = target.glob(f'*/build/gpui-libghostty-*/out/ghostty-source/ghostty-patched-{digest}')
+    trees = target.glob(f'*/build/gpui-libghostty/*/out/ghostty-source/ghostty-patched-{digest}')
     source = next((tree for tree in trees if tree.is_dir()), None)
     if source is None:
         raise SystemExit('Ghostty source is missing. Run cargo build --locked first.')

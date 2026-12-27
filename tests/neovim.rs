@@ -40,7 +40,7 @@ fn bundled_editor_roundtrip() {
     .unwrap();
     s.initialize(80, 24).unwrap();
     assert_eq!(eval(&s, "g:zvim"), true.into());
-    assert_eq!(eval(&s, "has('nvim-0.12')"), 1.into());
+    assert_eq!(eval(&s, "has('nvim-0.13')"), 1.into());
     s.input("gg0ihello <LT>world> <Esc>");
     wait(&s, || {
         eval(&s, "getline(1)")

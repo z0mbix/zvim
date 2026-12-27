@@ -24,13 +24,13 @@ class GhosttySourceTests(unittest.TestCase):
             (manifest / 'patches/ghostty/files.sha256').write_text(
                 f"{'b' * 64}  build.zig\n")
             target = pathlib.Path(temporary) / 'target'
-            stale = target / 'debug/build/gpui-libghostty-old/out/ghostty-source/ghostty-patched-old'
+            stale = target / 'debug/build/gpui-libghostty/old/out/ghostty-source/ghostty-patched-old'
             stale.mkdir(parents=True)
             with self.assertRaises(SystemExit):
                 ghostty.built_source(manifest, target)
 
             digest = 'a1e4a376c187cc572bbd921448efb566de87ddd30b70968200e9500ac8dbd3ef'
-            source = target / 'release/build/gpui-libghostty-new/out/ghostty-source' / f'ghostty-patched-{digest}'
+            source = target / 'release/build/gpui-libghostty/new/out/ghostty-source' / f'ghostty-patched-{digest}'
             source.mkdir(parents=True)
             self.assertEqual(ghostty.built_source(manifest, target), source)
 

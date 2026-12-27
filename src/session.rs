@@ -522,7 +522,7 @@ impl Session {
 
     pub fn close(&self) {
         self.rpc.send("nvim_exec_lua", vec![
-            "local ok, err = pcall(vim.cmd, 'confirm qall'); if not ok then vim.api.nvim_err_writeln(tostring(err)) end; vim.rpcnotify(vim.g.zvim_channel, 'zvim_close_returned')".into(),
+            "local ok, err = pcall(vim.cmd, 'confirm qall'); if not ok then vim.api.nvim_echo({{tostring(err)}}, true, {err=true}) end; vim.rpcnotify(vim.g.zvim_channel, 'zvim_close_returned')".into(),
             Value::Array(vec![]),
         ]);
     }

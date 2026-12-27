@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent.parent
 if sys.platform != "darwin":
     raise SystemExit("This native rendering test currently requires macOS")
-libraries = list((ROOT / "target/debug/build").glob("gpui-libghostty-*/out/libghostty-internal.a"))
+libraries = list((ROOT / "target/debug/build").glob("gpui-libghostty/*/out/libghostty-internal.a"))
 if not libraries:
     raise SystemExit("Run cargo build --locked first")
 library = max(libraries, key=lambda p: p.stat().st_mtime)
