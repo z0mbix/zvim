@@ -1,11 +1,10 @@
 A focused Neovim frontend built with GPUI. This is an early development release.
 
-## Changes in 0.0.14
+## Changes in 0.0.15
 
-- Standardised the product name as `zvim` throughout menus, windows, About and Settings, CLI output, documentation, and release metadata.
-- Renamed the macOS bundle to `zvim.app` and updated the Homebrew cask and development installers to match.
-- Kept the existing application identifier and settings location so preferences and saved layouts survive upgrades. Existing `ZvimTerminal` / `ZvimProject` commands and uppercase environment variables remain compatible.
-- The CLI installer recognises launchers written by earlier releases. If you use a case-sensitive filesystem, reinstall the launcher from Settings after upgrading to refresh its application path.
+- Bundled Neovim 0.13.0, which adds multicursor editing, `vim.async`, a redesigned command-line window and easier `:connect`. [Neovim 0.13 release notes](https://neovim.io/news/release-0.13/)
+- Neovim 0.13 changes some defaults: `Q` now adds cursors instead of replaying the last recorded macro, and opening a directory shows the new built-in directory browser instead of netrw. Neovim's [breaking changes](https://neovim.io/doc/user/news-0.13/) show how to restore the old `Q` mapping.
+- Updated the development toolchain to Rust 1.101.0 and refreshed the Rust dependencies.
 
 ## Install
 
